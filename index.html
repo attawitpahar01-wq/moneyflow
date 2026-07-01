@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2563eb" />
-    <meta name="description" content="MoneyFlow แอปบันทึกรายรับรายจ่ายส่วนตัวแบบใช้งานออฟไลน์" />
+    <meta name="description" content="MoneyFlow แอปบริหารการเงินส่วนบุคคลแบบ Offline First" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
-    <title>MoneyFlow</title>
+    <title>MoneyFlow 2.0</title>
   </head>
   <body>
     <div class="app-shell">
@@ -17,162 +17,155 @@
           <div class="brand-mark">MF</div>
           <div>
             <h1>MoneyFlow</h1>
-            <p>Offline Personal Finance</p>
+            <p>Offline Finance OS</p>
           </div>
         </div>
 
         <nav class="main-nav" aria-label="เมนูหลัก">
-          <button class="nav-link active" type="button" data-view="overview">ภาพรวม</button>
-          <button class="nav-link" type="button" data-view="record">บันทึกรายการ</button>
-          <button class="nav-link" type="button" data-view="budget">งบ/วิเคราะห์</button>
-          <button class="nav-link" type="button" data-view="transactions">รายการทั้งหมด</button>
+          <button class="nav-link active" type="button" data-view="dashboard">Dashboard</button>
+          <button class="nav-link" type="button" data-view="transactions">Transactions</button>
+          <button class="nav-link" type="button" data-view="accounts">Accounts</button>
+          <button class="nav-link" type="button" data-view="debts">Debts</button>
+          <button class="nav-link" type="button" data-view="recurring">Recurring</button>
+          <button class="nav-link" type="button" data-view="goals">Goals</button>
+          <button class="nav-link" type="button" data-view="insights">Insights</button>
+          <button class="nav-link" type="button" data-view="settings">Settings</button>
         </nav>
 
         <div class="offline-note">
-          <strong>ใช้งานออฟไลน์</strong>
-          <span>ข้อมูลเก็บในเครื่องนี้ผ่าน LocalStorage</span>
+          <strong>Offline First</strong>
+          <span>ข้อมูลอยู่ในเครื่องนี้ผ่าน LocalStorage พร้อม Export / Import JSON</span>
         </div>
       </aside>
 
       <main>
         <header class="topbar">
           <div>
-            <h2 id="pageTitle">ภาพรวม</h2>
+            <span class="eyebrow">MoneyFlow 2.0</span>
+            <h2 id="pageTitle">Dashboard</h2>
             <p id="todayLabel"></p>
           </div>
           <div class="top-actions">
             <select id="monthSelect" aria-label="เลือกเดือน"></select>
-            <button id="loadDemoBtn" type="button">โหลดข้อมูลตัวอย่าง</button>
-            <button id="clearBtn" type="button" class="muted">ล้างข้อมูล</button>
+            <button id="seedDemoBtn" type="button">โหลดข้อมูลตัวอย่าง</button>
             <button id="mobilePreviewBtn" type="button" class="preview-toggle" aria-pressed="false">มุมมองมือถือ</button>
           </div>
         </header>
 
-        <section class="page-view active" data-page="overview">
+        <section class="page-view active" data-page="dashboard">
           <section class="dashboard-hero">
             <div class="hero-copy">
-              <span class="eyebrow">MoneyFlow Dashboard</span>
-              <h3>ภาพรวมกระแสเงินสด</h3>
-              <p>ติดตามเงินเข้า เงินออก และความเร็วการใช้งบของเดือนนี้ในมุมเดียว</p>
+              <span class="eyebrow">Financial Health</span>
+              <h3 id="healthTitle">สุขภาพการเงิน</h3>
+              <p id="healthAdvice">ระบบกำลังประเมินภาพรวมรายรับ รายจ่าย หนี้ และเป้าหมายของคุณ</p>
               <div id="heroMetrics" class="hero-metrics"></div>
             </div>
             <div class="pulse-card">
-              <div class="pulse-ring" id="pulseRing">
+              <div class="pulse-ring" id="healthRing">
                 <div>
-                  <strong id="pulsePercent">0%</strong>
-                  <span>ใช้งบ</span>
+                  <strong id="healthScore">0</strong>
+                  <span>คะแนน</span>
                 </div>
               </div>
-              <p id="pulseCaption"></p>
+              <p id="healthCaption"></p>
             </div>
           </section>
 
-          <section id="summary" class="summary-grid"></section>
+          <section id="summaryGrid" class="summary-grid"></section>
 
           <section class="dashboard-grid">
-            <article class="panel chart-panel">
+            <article class="panel">
               <div class="section-head">
                 <div>
-                  <h3>รายรับเทียบรายจ่าย</h3>
-                  <p>สัดส่วนของเดือนที่เลือก</p>
+                  <h3>Cash Flow Forecast</h3>
+                  <p>คาดการณ์เงินปลายเดือนจากรายการประจำและหนี้</p>
                 </div>
               </div>
-              <div id="cashflowBars" class="cashflow-bars"></div>
+              <div id="forecastCards" class="forecast-grid"></div>
             </article>
 
-            <article class="panel chart-panel">
+            <article class="panel">
               <div class="section-head">
                 <div>
-                  <h3>หมวดรายจ่ายเด่น</h3>
-                  <p>สามหมวดที่ใช้เงินมากที่สุด</p>
+                  <h3>บัญชีทั้งหมด</h3>
+                  <p>ยอดคงเหลือแยกตามบัญชี</p>
                 </div>
+                <button class="nav-jump" type="button" data-view="accounts">จัดการ</button>
               </div>
-              <div id="categoryPills" class="category-pills"></div>
+              <div id="accountSummary" class="stack-list"></div>
             </article>
           </section>
 
-
-          <section class="panel">
-            <div class="section-head">
-              <div>
-                <h3>รายการล่าสุด</h3>
-                <p>สรุปรายการล่าสุดจากข้อมูลทั้งหมด</p>
+          <section class="dashboard-grid">
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <h3>หนี้ใกล้ครบกำหนด</h3>
+                  <p>รายการที่ควรจัดการก่อน</p>
+                </div>
+                <button class="nav-jump" type="button" data-view="debts">ดูหนี้</button>
               </div>
-              <button class="nav-jump" type="button" data-view="transactions">ดูทั้งหมด</button>
-            </div>
-            <div id="recentPreview" class="recent-list"></div>
-          </section>
-        </section>
+              <div id="dueDebtList" class="stack-list"></div>
+            </article>
 
-        <section class="page-view" data-page="record">
-          <form id="form" class="panel form-panel">
-            <div class="section-head">
-              <div>
-                <h3 id="formTitle">บันทึกรายการ</h3>
-                <p>เพิ่มรายรับหรือรายจ่ายประจำวัน</p>
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <h3>เป้าหมายเด่น</h3>
+                  <p>ความคืบหน้า Saving Targets</p>
+                </div>
+                <button class="nav-jump" type="button" data-view="goals">ดูเป้าหมาย</button>
               </div>
-              <button id="cancelEditBtn" type="button" class="muted hidden">ยกเลิกแก้ไข</button>
-            </div>
-
-            <input id="editingId" type="hidden" />
-            <div class="segmented">
-              <label><input name="type" type="radio" value="expense" checked /> รายจ่าย</label>
-              <label><input name="type" type="radio" value="income" /> รายรับ</label>
-            </div>
-            <label>วันที่ <input id="dateInput" type="date" required /></label>
-            <label>จำนวนเงิน <input id="amountInput" type="number" min="0.01" step="0.01" required /></label>
-            <label>หมวดหมู่ <select id="categorySelect"></select></label>
-            <label>ช่องทางชำระ <select id="paymentSelect"></select></label>
-            <label>รายละเอียด <input id="descriptionInput" type="text" placeholder="เช่น อาหารกลางวัน" /></label>
-            <label>บันทึกเพิ่มเติม <textarea id="noteInput" rows="2"></textarea></label>
-            <button type="submit" class="primary">บันทึก</button>
-          </form>
-        </section>
-
-        <section class="page-view" data-page="budget">
-          <section class="budget-card">
-            <div class="section-head">
-              <div>
-                <h3>งบรายเดือน</h3>
-                <p>ตั้งงบเพื่อควบคุมค่าใช้จ่ายในเดือนที่เลือก</p>
-              </div>
-              <label class="budget-input">
-                <span>งบ</span>
-                <input id="budgetInput" type="number" min="1" step="100" />
-              </label>
-            </div>
-            <div class="progress-track">
-              <div id="budgetBar" class="progress-bar"></div>
-            </div>
-            <p id="budgetStatus" class="budget-status"></p>
-          </section>
-
-          <section class="panel">
-            <div class="section-head">
-              <div>
-                <h3>วิเคราะห์ในเครื่อง</h3>
-                <p>คำนวณจากข้อมูลของเดือนที่เลือก</p>
-              </div>
-            </div>
-            <div id="insights" class="insights"></div>
+              <div id="goalSummary" class="stack-list"></div>
+            </article>
           </section>
         </section>
 
         <section class="page-view" data-page="transactions">
-          <section id="transactions" class="panel">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h3 id="transactionFormTitle">บันทึกรายการ</h3>
+                <p>รายรับ รายจ่าย หรือโอนเงินระหว่างบัญชี</p>
+              </div>
+              <button id="cancelEditBtn" type="button" class="muted hidden">ยกเลิกแก้ไข</button>
+            </div>
+            <form id="transactionForm" class="form-grid">
+              <input id="editingTransactionId" type="hidden" />
+              <label>ประเภท
+                <select id="transactionType">
+                  <option value="expense">รายจ่าย</option>
+                  <option value="income">รายรับ</option>
+                  <option value="transfer">โอนเงิน</option>
+                </select>
+              </label>
+              <label>วันที่ <input id="transactionDate" type="date" required /></label>
+              <label>จำนวนเงิน <input id="transactionAmount" type="number" min="0.01" step="0.01" required /></label>
+              <label id="accountField">บัญชี <select id="transactionAccount"></select></label>
+              <label id="fromAccountField" class="hidden">จากบัญชี <select id="transferFromAccount"></select></label>
+              <label id="toAccountField" class="hidden">ไปบัญชี <select id="transferToAccount"></select></label>
+              <label>หมวดหมู่ <select id="transactionCategory"></select></label>
+              <label class="wide">รายละเอียด <input id="transactionDescription" type="text" placeholder="เช่น อาหารกลางวัน, เงินเดือน, โอนเข้า Wallet" /></label>
+              <label class="wide">บันทึกเพิ่มเติม <textarea id="transactionNote" rows="2"></textarea></label>
+              <button type="submit" class="primary wide">บันทึกรายการ</button>
+            </form>
+          </section>
+
+          <section class="panel">
             <div class="section-head">
               <div>
                 <h3>รายการทั้งหมด</h3>
                 <p id="transactionCount"></p>
               </div>
-              <button id="exportBtn" type="button">ส่งออก CSV</button>
+              <button id="exportCsvBtn" type="button">Export CSV</button>
             </div>
             <div class="filters">
-              <input id="searchInput" type="search" placeholder="ค้นหารายละเอียดหรือหมวดหมู่" />
+              <input id="searchInput" type="search" placeholder="ค้นหารายละเอียด หมวด บัญชี" />
               <select id="filterType">
                 <option value="all">ทุกประเภท</option>
                 <option value="income">รายรับ</option>
                 <option value="expense">รายจ่าย</option>
+                <option value="transfer">โอนเงิน</option>
               </select>
             </div>
             <div class="table-wrap">
@@ -181,9 +174,9 @@
                   <tr>
                     <th>วันที่</th>
                     <th>ประเภท</th>
+                    <th>บัญชี</th>
                     <th>หมวด</th>
                     <th>รายละเอียด</th>
-                    <th>ช่องทาง</th>
                     <th class="right">จำนวน</th>
                     <th></th>
                   </tr>
@@ -191,6 +184,160 @@
                 <tbody id="transactionRows"></tbody>
               </table>
             </div>
+          </section>
+        </section>
+
+        <section class="page-view" data-page="accounts">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Accounts</h3>
+                <p>สร้างบัญชี เงินสด ธนาคาร Wallet และ Credit Card</p>
+              </div>
+            </div>
+            <form id="accountForm" class="form-grid">
+              <input id="editingAccountId" type="hidden" />
+              <label>ชื่อบัญชี <input id="accountName" type="text" required placeholder="เช่น Cash, SCB, KBank" /></label>
+              <label>ประเภท
+                <select id="accountType">
+                  <option value="cash">Cash</option>
+                  <option value="bank">Bank</option>
+                  <option value="wallet">Wallet</option>
+                  <option value="credit">Credit Card</option>
+                </select>
+              </label>
+              <label>ยอดตั้งต้น <input id="accountInitial" type="number" step="0.01" value="0" /></label>
+              <button type="submit" class="primary">บันทึกบัญชี</button>
+            </form>
+          </section>
+          <section id="accountCards" class="card-grid"></section>
+        </section>
+
+        <section class="page-view" data-page="debts">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Debt Manager</h3>
+                <p>ติดตามหนี้ ยอดผ่อน ดอกเบี้ย และวันครบกำหนด</p>
+              </div>
+            </div>
+            <form id="debtForm" class="form-grid">
+              <input id="editingDebtId" type="hidden" />
+              <label>ชื่อหนี้ <input id="debtName" type="text" required placeholder="เช่น รถยนต์, บัตรเครดิต" /></label>
+              <label>ยอดหนี้คงเหลือ <input id="debtBalance" type="number" min="0" step="0.01" required /></label>
+              <label>ยอดผ่อนต่อเดือน <input id="debtMonthly" type="number" min="0" step="0.01" /></label>
+              <label>ดอกเบี้ย % ต่อปี <input id="debtInterest" type="number" min="0" step="0.01" /></label>
+              <label>วันครบกำหนด <input id="debtDueDate" type="date" /></label>
+              <label>ชำระจากบัญชี <select id="debtAccount"></select></label>
+              <button type="submit" class="primary">บันทึกหนี้</button>
+            </form>
+          </section>
+          <section id="debtSummary" class="summary-grid"></section>
+          <section id="debtCards" class="card-grid"></section>
+        </section>
+
+        <section class="page-view" data-page="recurring">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Recurring Transactions</h3>
+                <p>รายการซ้ำ เช่น เงินเดือน ค่าเช่า ค่างวดรถ Subscription</p>
+              </div>
+              <button id="generateRecurringBtn" type="button">สร้างรายการที่ถึงกำหนด</button>
+            </div>
+            <form id="recurringForm" class="form-grid">
+              <input id="editingRecurringId" type="hidden" />
+              <label>ชื่อรายการ <input id="recurringName" type="text" required /></label>
+              <label>ประเภท
+                <select id="recurringType">
+                  <option value="expense">รายจ่าย</option>
+                  <option value="income">รายรับ</option>
+                </select>
+              </label>
+              <label>จำนวนเงิน <input id="recurringAmount" type="number" min="0.01" step="0.01" required /></label>
+              <label>บัญชี <select id="recurringAccount"></select></label>
+              <label>หมวดหมู่ <select id="recurringCategory"></select></label>
+              <label>ความถี่
+                <select id="recurringFrequency">
+                  <option value="daily">รายวัน</option>
+                  <option value="weekly">รายสัปดาห์</option>
+                  <option value="monthly">รายเดือน</option>
+                  <option value="yearly">รายปี</option>
+                </select>
+              </label>
+              <label>วันเริ่มต้น <input id="recurringNextDate" type="date" required /></label>
+              <button type="submit" class="primary">บันทึกรายการซ้ำ</button>
+            </form>
+          </section>
+          <section id="recurringCards" class="card-grid"></section>
+        </section>
+
+        <section class="page-view" data-page="goals">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Goals / Saving Target</h3>
+                <p>วางเป้าหมายการออมและติดตามความคืบหน้า</p>
+              </div>
+            </div>
+            <form id="goalForm" class="form-grid">
+              <input id="editingGoalId" type="hidden" />
+              <label>ชื่อเป้าหมาย <input id="goalName" type="text" required placeholder="เช่น เงินฉุกเฉิน, ท่องเที่ยว" /></label>
+              <label>ยอดเป้าหมาย <input id="goalTarget" type="number" min="1" step="0.01" required /></label>
+              <label>ยอดสะสมปัจจุบัน <input id="goalCurrent" type="number" min="0" step="0.01" value="0" /></label>
+              <label>วันที่เป้าหมาย <input id="goalDueDate" type="date" /></label>
+              <button type="submit" class="primary">บันทึกเป้าหมาย</button>
+            </form>
+          </section>
+          <section id="goalCards" class="card-grid"></section>
+        </section>
+
+        <section class="page-view" data-page="insights">
+          <section class="dashboard-grid">
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <h3>Financial Health Score</h3>
+                  <p>คะแนนสุขภาพการเงิน 0–100</p>
+                </div>
+              </div>
+              <div id="healthBreakdown" class="stack-list"></div>
+            </article>
+            <article class="panel">
+              <div class="section-head">
+                <div>
+                  <h3>Smart Insights</h3>
+                  <p>คำแนะนำจากพฤติกรรมรายเดือน</p>
+                </div>
+              </div>
+              <div id="smartInsights" class="insights"></div>
+            </article>
+          </section>
+        </section>
+
+        <section class="page-view" data-page="settings">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Export / Backup</h3>
+                <p>สำรองหรือกู้คืนข้อมูลทั้งหมดแบบ JSON และส่งออก CSV</p>
+              </div>
+            </div>
+            <div class="action-grid">
+              <button id="exportJsonBtn" type="button">Export JSON</button>
+              <label class="file-button">Import JSON <input id="importJsonInput" type="file" accept="application/json" /></label>
+              <button id="exportAllCsvBtn" type="button">Export CSV</button>
+              <button id="resetAllBtn" type="button" class="danger-button">ล้างข้อมูลทั้งหมด</button>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <h3>สถานะระบบ</h3>
+                <p>LocalStorage / PWA / Schema</p>
+              </div>
+            </div>
+            <div id="systemStatus" class="stack-list"></div>
           </section>
         </section>
       </main>

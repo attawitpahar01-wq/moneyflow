@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moneyflow-github-pages-v5';
+const CACHE_NAME = 'moneyflow-github-pages-v20';
 const SHELL_FILES = [
   './',
   './index.html',
